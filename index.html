@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Mission 💖</title>
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+color:#fff;
+}
+
+.box{
+background:white;
+color:black;
+padding:25px;
+border-radius:20px;
+width:300px;
+margin:120px auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+animation:fadeIn 1s ease-in-out;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#start{background:#ff4d6d;color:white;}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+#meter{
+width:80%;
+height:15px;
+background:#ddd;
+margin:15px auto;
+border-radius:10px;
+}
+
+#fill{
+height:100%;
+width:0%;
+background:#ff4d6d;
+border-radius:10px;
+transition:0.4s;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:confettiFall 3s linear infinite;
+}
+
+@keyframes confettiFall{
+0%{transform:translateY(-10vh) rotate(0);}
+100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+#secret{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.9);
+color:#ff4d6d;
+padding:15px;
+border-radius:20px;
+display:none;
+animation:fadeIn 2s;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="mainBox">
+<h2>Hey Rashmi 💖</h2>
+<p>You’ve unlocked a secret Love Mission 😎</p>
+<button id="start" onclick="startMission()">Start Mission 🚀</button>
+</div>
+
+<div id="secret">💌 Secret Message: You make life more fun, more crazy, and 100x more beautiful 💖</div>
+
+<audio id="bgMusic">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let heartsCaught=0;
+
+setInterval(()=>{
+let bgHeart=document.createElement("div");
+bgHeart.className="heart";
+bgHeart.innerHTML="💖";
+bgHeart.style.left=Math.random()*window.innerWidth+"px";
+bgHeart.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(bgHeart);
+setTimeout(()=>bgHeart.remove(),6000);
+},800);
+
+function startMission(){
+document.getElementById("bgMusic").play();
+setTimeout(()=>{document.getElementById("secret").style.display="block";},10000);
+
+document.getElementById("mainBox").innerHTML=
+"<h3>Mission 1: Catch 3 Hearts ❤️</h3><div id='meter'><div id='fill'></div></div>";
+spawnHeart();
+}
+
+function spawnHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=Math.random()*window.innerHeight+"px";
+heart.onclick=function(){
+heartsCaught++;
+document.getElementById("fill").style.width=(heartsCaught*33)+"%";
+heart.remove();
+if(heartsCaught<3){
+spawnHeart();
+}else{
+stageTwo();
+}
+}
+document.body.appendChild(heart);
+}
+
+function stageTwo(){
+document.getElementById("mainBox").innerHTML=
+"<h3>Who is the cutest person alive? 😏</h3>"+
+"<button onclick='finalStage()'>Me 😌</button>"+
+"<button onclick='finalStage()'>Obviously Me 😎</button>";
+}
+
+function finalStage(){
+document.getElementById("mainBox").innerHTML=
+"<h2>Mission Complete 💖</h2>"+
+"<p>Will you be my forever Valentine?</p>"+
+"<button onclick='celebrate()'>YES 💕</button>"+
+"<button onclick='celebrate()'>OF COURSE 😘</button>";
+}
+
+function celebrate(){
+document.body.innerHTML="<h1 style='margin-top:200px;'>You accepted the mission of love 💖🎉</h1>";
+for(let i=0;i<100;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*window.innerWidth+"px";
+conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(conf);
+}
+}
+</script>
+
+</body>
+</html>
